@@ -12,7 +12,7 @@ revision=$(git rev-parse --verify --end-of-options "${2:-HEAD}^{commit}")
 work=$(mktemp -d /private/tmp/StudyBuddyRelease.XXXXXXXX)
 trap '/usr/bin/python3 -c "import shutil, sys; shutil.rmtree(sys.argv[1])" "$work"' EXIT
 mkdir "$work/source"
-git archive "$revision" StudyBuddy StudyBuddy.xcodeproj Mobile/Shared Mobile/USB project.yml |
+git archive "$revision" LICENSE StudyBuddy StudyBuddy.xcodeproj Mobile/Shared Mobile/USB project.yml |
   tar -x -C "$work/source"
 
 echo "Building Mac release from $revision"
@@ -26,8 +26,12 @@ app="$work/Derived/Build/Products/Release/StudyBuddy.app"
 version=$(plutil -extract CFBundleShortVersionString raw "$app/Contents/Info.plist")
 archive="StudyBuddy-$version-macOS-universal.zip"
 cd "$work"
-ditto -c -k --keepParent --norsrc --noextattr --noacl "$app" "$archive"
+mkdir distribution
+ditto --norsrc --noextattr --noacl "$app" distribution/StudyBuddy.app
+cp source/LICENSE distribution/LICENSE
+ditto -c -k --norsrc --noextattr --noacl distribution "$archive"
 ditto -x -k "$archive" "$work/check"
+cmp source/LICENSE check/LICENSE
 app="$work/check/StudyBuddy.app"
 codesign --verify --deep --strict --all-architectures "$app"
 for executable in "$app/Contents/MacOS/StudyBuddy" "$app/Contents/Helpers/StudyBuddyUSBReceiver"; do

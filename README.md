@@ -39,3 +39,9 @@ Open `StudyBuddy.xcodeproj`, choose **StudyBuddy → My Mac**, and run with ⌘R
 ```
 
 Packaging uses the committed Git revision. Read [SECURITY.md](SECURITY.md) before enabling sharing or submitting diagnostics.
+
+## License / 授權
+
+StudyBuddy is released under the [MIT License](LICENSE). Keep the copyright and permission notice with copies and substantial portions of the software. Third-party dependencies retain their own licenses.
+
+StudyBuddy 採用 MIT 授權，允許修改與再散布。請保留著作權和授權聲明。第三方相依套件適用各自的授權條款。
