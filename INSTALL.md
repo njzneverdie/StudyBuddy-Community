@@ -4,6 +4,8 @@
 
 適合已安裝 [Homebrew](https://brew.sh/) 和完整 Xcode 的使用者。需要 macOS 14 以上，建議安裝與 macOS 相容的最新版 Xcode 和 Command Line Tools。先開啟 Xcode 完成首次設定。只裝 Command Line Tools 不足以建置這個專案。
 
+**實測範圍**　Apple Silicon、macOS 27.2.1、Xcode 與 Command Line Tools 27.2、Homebrew 7.0.19。這台 Mac 在 Gatekeeper 開啟時，首次啟動本機編譯版無須按「強制打開」。Intel 和其他系統版本尚未實測。此結果不適用於預先編譯的 ZIP。首次開啟可能會詢問「提醒事項」完整存取權，不使用此功能可以拒絕。
+
 1. 若另一份 StudyBuddy 正在執行，請從腳印選單結束它。不同版本可能共用資料，建議先備份 `~/Library/Application Support/StudyBuddy`。
 2. 先查看 [StudyBuddy 的 Homebrew 配方](Formula/studybuddy.rb)。這是專案自行維護的第三方來源。確認信任後，打開「終端機」依序執行下列指令。第二行只授權這一個配方。舊版 Homebrew 若不認得 `trust`，請先執行 `brew update`。
 
@@ -23,7 +25,15 @@ open -R "$(brew --prefix studybuddy)/StudyBuddy.app"
 
 ### 更新與移除
 
-先從腳印選單離開。更新時執行 `brew update`，再執行 `brew upgrade njzneverdie/studybuddy/studybuddy`。若要移除 Homebrew 版，依序執行以下指令。這會保留個人資料。
+**更新**　先從腳印選單離開。執行 `brew update`，檢查新版配方後再執行 `brew upgrade njzneverdie/studybuddy/studybuddy`。更新會在本機重新簽署 App。若原先可用的功能失效，請在「系統設定 → 隱私權與安全性」檢查提醒事項、輔助使用或藍牙權限，僅重新授權需要的項目。
+
+**移除 USB 接收器（選用）**　如果另外安裝過 USB 狀態接收器，它會獨立保留在 `~/Library/Application Support/StudyBuddy/USBReceiver`。若不再使用，先在 App 中停用附近藍牙與 USB 分享，結束 StudyBuddy，再於移除 App **之前**執行下列指令。這會撤銷接收器的附近配對並移除其背景服務。若其他版本仍在使用同一接收器，請跳過這一步。獨立的照片收件器請依[使用指南](使用指南.md)另行停用。
+
+```sh
+/usr/bin/python3 "$(brew --prefix studybuddy)/StudyBuddy.app/Contents/Resources/USBRelay/install.py" uninstall
+```
+
+**移除 Homebrew 版**　結束 StudyBuddy 後依序執行下列指令。這會保留個人資料。
 
 ```sh
 brew uninstall njzneverdie/studybuddy/studybuddy
