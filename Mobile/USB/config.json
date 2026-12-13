@@ -1,0 +1,12 @@
+{
+  "bundleIdentifier": "org.studybuddycommunity.StudyBuddy.pocket",
+  "pollSeconds": 25,
+  "watchThrottleSeconds": 2,
+  "commandTimeoutSeconds": 8,
+  "clockToleranceSeconds": 120,
+  "scene": {
+    "consentFilename": "StudyBuddy.scene-consent.json",
+    "widgetBundleIdentifier": "org.studybuddycommunity.StudyBuddy.pocket.widget",
+    "repeatSeconds": 300
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "hours": 24,
+  "maxPhotoBytes": 20971520,
+  "maxTotalBytes": 209715200,
+  "maxPhotos": 100,
+  "maxInboxBytes": 2147483648,
+  "output": "Pictures/StudyBuddy/家人分享",
+  "startupSeconds": 120,
+  "provisionBackoffSeconds": [120, 300]
+}

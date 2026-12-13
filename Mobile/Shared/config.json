@@ -1,0 +1,42 @@
+{
+  "group": "group.org.studybuddycommunity.StudyBuddy",
+  "angrySeconds": 120,
+  "tiredSeconds": 480,
+  "reactionFilename": "StudyBuddy.mood.json",
+  "usbExportDirectory": "StudyBuddy",
+  "posture": {
+    "cacheBytes": 4194304,
+    "maxTorsoNarrowing": 0.25,
+    "maxSlouch": 0.10,
+    "maxEarDrop": 0.09
+  },
+  "photoTransfer": {
+    "directory": "StudyBuddyPhotos",
+    "maximumPendingPhotos": 24,
+    "maximumPendingBytes": 268435456,
+    "refreshSeconds": 30,
+    "consentLeaseSeconds": 120,
+    "backgroundRefreshMinutes": 30
+  },
+  "defaultMinutes": 20,
+  "thresholds": [
+    5,
+    10,
+    20,
+    30,
+    60
+  ],
+  "foregroundRefreshSeconds": 30,
+  "widgetRefreshMinutes": 30,
+  "usageWidgetRenewMinutes": 15,
+  "classroomWidgetRefreshMinutes": 5,
+  "widgetBakeReplaySeconds": 60,
+  "nearbyRetrySeconds": 15,
+  "nearbyHandshakeSeconds": 20,
+  "nearbyUnverifiedRetrySeconds": 120,
+  "nearbyTraceLifetimeSeconds": 600,
+  "nearbyTraceCapacity": 24,
+  "snapshotFilename": "StudyBuddy.snapshot.json",
+  "snapshotTimeoutSeconds": 3,
+  "maximumSnapshotBytes": 65536
+}

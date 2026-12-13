@@ -1,0 +1,702 @@
+{
+  "usageRefreshSeconds": 300,
+  "tomorrowNote": {
+    "characterLimit": 120,
+    "mouthX": 0.18, "mouthY": 0.45, "mouthSize": 0.29,
+    "nestY": 0.13, "nestSize": 0.27, "tuckedSize": 0.18, "tiltDegrees": -12,
+    "closeLabel": "關閉紙條", "dragHint": "把信封拖到這裡，或點一下",
+    "envelope": "💌",
+    "nest": "🧺",
+    "title": "給明天的小紙條",
+    "placeholder": "寫一句想在下次專注時看到的話",
+    "guidance": "吉娃娃會把紙條藏進小窩，從明天起，在你第一次專注時叼來。內容只存在這台 Mac。",
+    "storeLabel": "放進小窩",
+    "savedLabel": "紙條已收進小窩",
+    "acceptLabel": "收下紙條",
+    "deferLabel": "放回小窩，延後一天",
+    "deliveryLabel": "吉娃娃叼來了你的紙條",
+    "journalEntry": "收下了吉娃娃叼來的小紙條。"
+  },
+  "cursorPlay": {
+    "dwellSeconds": 1.2, "roundSeconds": 16, "rollSeconds": 2.4, "cooldownSeconds": 35,
+    "pounces": 3, "bandHeight": 0.55, "startReach": 0.55, "stride": 0.32, "speed": 110
+  },
+  "atelier": {
+    "brushSeconds": 3.8, "giftSeconds": 18, "freeSessionTitle": "陪讀畫畫",
+    "pawStudio": {
+      "colors": [
+        {"id":"berry","name":"桑椹紅","hex":"A7455B"},
+        {"id":"lagoon","name":"湖水藍","hex":"286D79"},
+        {"id":"ochre","name":"栗子棕","hex":"875634"}
+      ],
+      "soakSeconds": 1.4, "faintOpacity": 0.34, "printWidthFraction": 0.135,
+      "wipePasses": 3, "wipeTravelFraction": 0.22
+    },
+    "motifs": [
+      {"kind":"rabbit","title":"花田裡的長耳朵","symbol":"🐇"},
+      {"kind":"cat","title":"月亮替小貓留了燈","symbol":"🌙"},
+      {"kind":"duck","title":"小鴨的浮葉渡船","symbol":"🦆"}
+    ]
+  },
+  "width": 320,
+  "height": 180,
+  "petSize": 76,
+  "margin": 14,
+  "speed": 36,
+  "fps": 30,
+  "idleFPS": 12,
+  "benchX": 0.78,
+  "dragThreshold": 4,
+  "initialSatiety": 70,
+  "initialMood": 70,
+  "maximum": 100,
+  "foodDecay": 4,
+  "moodDecay": 3,
+  "studyMood": 0.5,
+  "studyXP": 0.3,
+  "trainingMinimum": 30,
+  "distractionLoss": 0.4,
+  "offlineHours": 24,
+  "sleepStart": 1,
+  "sleepEnd": 9,
+  "bedtime": {
+    "dreamWindowMinutes": 180,
+    "foldedWidth": 0.60,
+    "foldedHeight": 0.42,
+    "spreadWidth": 0.78,
+    "spreadHeight": 0.34,
+    "tuckedMessage": "腳腳也蓋好了，晚安。",
+    "genericDream": "夢到我把一片雲摺成了小枕頭。",
+    "dreams": {
+      "🍓": "夢到一顆大草莓追著我跑，原來它想借我的圍巾。",
+      "🍽️": "夢裡的點心長了腳，一直躲進我的小被窩。",
+      "🍪": "昨晚我睡在一塊餅乾上，枕頭是巧克力豆。",
+      "🍰": "夢裡的蛋糕高得要搭梯子，奶油沾到耳朵了。",
+      "🥐": "夢裡我騎著可頌月亮，巡了一圈星星。",
+      "🌻": "夢到向日葵跟我換帽子，我當了一整晚的小太陽。",
+      "🌼": "夢裡每一朵小雛菊，都藏著一張我的笑臉。",
+      "🎨": "夢見我的尾巴變成畫筆，把月亮塗成了奶油色。"
+    }
+  },
+  "goal": 90,
+  "taskRatio": 0.6,
+  "sickDays": 2,
+  "recoveryDays": 2,
+  "sickLoss": 30,
+  "sickMultiplier": 0.5,
+  "hobbies": {
+    "studyActions": ["flowers", "herbs", "painting", "origami", "pottery"],
+    "queuedMessage": "等有空我就來！",
+    "acceptedMessage": "分你一口！",
+    "declinedMessage": "那我留著當點心。",
+    "minInterval": 110,
+    "maxInterval": 220,
+    "invitationSeconds": 90,
+    "recentLimit": 4,
+    "activities": [
+      {
+        "action": "cooking",
+        "title": "桌邊料理",
+        "seconds": 28,
+        "items": [
+          {
+            "name": "番茄炒蛋",
+            "symbol": "🍳"
+          },
+          {
+            "name": "蔬菜濃湯",
+            "symbol": "🥣"
+          },
+          {
+            "name": "香煎餃子",
+            "symbol": "🥟"
+          }
+        ]
+      },
+      {
+        "action": "baking",
+        "title": "烘焙甜點",
+        "seconds": 34,
+        "items": [
+          {
+            "name": "草莓蛋糕",
+            "symbol": "🍰"
+          },
+          {
+            "name": "巧克力餅乾",
+            "symbol": "🍪"
+          },
+          {
+            "name": "奶油可頌",
+            "symbol": "🥐"
+          }
+        ]
+      },
+      {
+        "action": "flowers",
+        "title": "照料花苗",
+        "seconds": 24,
+        "items": [
+          {
+            "name": "小雛菊",
+            "symbol": "🌼"
+          },
+          {
+            "name": "向日葵",
+            "symbol": "🌻"
+          },
+          {
+            "name": "鬱金香",
+            "symbol": "🌷"
+          }
+        ]
+      },
+      {
+        "action": "herbs",
+        "title": "修剪香草",
+        "seconds": 21,
+        "items": [
+          {
+            "name": "薄荷",
+            "symbol": "🌿"
+          },
+          {
+            "name": "羅勒",
+            "symbol": "🌱"
+          }
+        ]
+      },
+      {
+        "action": "fruit",
+        "title": "整理果樹",
+        "seconds": 27,
+        "items": [
+          {
+            "name": "蘋果",
+            "symbol": "🍎"
+          },
+          {
+            "name": "蜜桃",
+            "symbol": "🍑"
+          },
+          {
+            "name": "香檸",
+            "symbol": "🍋"
+          }
+        ]
+      },
+      {
+        "action": "painting",
+        "title": "桌邊寫生",
+        "seconds": 30,
+        "items": [
+          {
+            "name": "夕陽小畫",
+            "symbol": "🌄"
+          },
+          {
+            "name": "花園水彩",
+            "symbol": "🎨"
+          }
+        ]
+      },
+      {
+        "action": "pottery",
+        "title": "手捏陶器",
+        "seconds": 32,
+        "items": [
+          {
+            "name": "陶杯",
+            "symbol": "🍵"
+          },
+          {
+            "name": "小花瓶",
+            "symbol": "🏺"
+          }
+        ]
+      },
+      {
+        "action": "music",
+        "title": "彈奏小曲",
+        "seconds": 23,
+        "items": [
+          {
+            "name": "小夜曲",
+            "symbol": "🎵"
+          },
+          {
+            "name": "午后練習曲",
+            "symbol": "🎶"
+          }
+        ]
+      },
+      {
+        "action": "origami",
+        "title": "摺紙手作",
+        "seconds": 20,
+        "items": [
+          {
+            "name": "紙鶴",
+            "symbol": "🕊️"
+          },
+          {
+            "name": "紙船",
+            "symbol": "⛵"
+          },
+          {
+            "name": "小蝴蝶",
+            "symbol": "🦋"
+          }
+        ]
+      }
+    ]
+  },
+  "bodyCondition": {
+    "lossPerInactiveDay": 0.12,
+    "recoveryPerStudyMinute": 0.002,
+    "recoveryPerTask": 0.06,
+    "moderateThreshold": 0.35,
+    "severeThreshold": 0.7,
+    "maxTorsoNarrowing": 0.25,
+    "maxSlouch": 0.10,
+    "maxEarDrop": 0.09,
+    "healthyLabel": "體態正常",
+    "mildLabel": "稍微消瘦",
+    "moderateLabel": "明顯消瘦",
+    "severeLabel": "十分虛弱"
+  },
+  "weak": 25,
+  "low": 30,
+  "bored": 50,
+  "vigorous": 70,
+  "idleSeconds": 300,
+  "angrySeconds": 120,
+  "pollSeconds": 5,
+  "bubbleMin": 600,
+  "bubbleMax": 1200,
+  "bubbleDuration": 5,
+  "eventDuration": 2,
+  "frameSeconds": 0.22,
+  "neutralCycle": 12,
+  "neutralWalk": 8,
+  "debugStep": 10,
+  "stages": [
+    0,
+    150,
+    450,
+    900,
+    1500
+  ],
+  "restDays": [],
+  "study": [
+    "ChatGPT",
+    "Claude",
+    "Preview",
+    "預覽程式",
+    "PDF",
+    "Goodnotes",
+    "Notion",
+    "Xcode",
+    "Visual Studio Code",
+    "Terminal",
+    "終端機",
+    "ModelSim",
+    "Questa",
+    "Word",
+    "PowerPoint",
+    "Excel",
+    "Canvas",
+    "Brightspace",
+    "Overleaf",
+    "arXiv",
+    "Coursera"
+  ],
+  "distraction": [
+    "YouTube",
+    "Instagram",
+    "Netflix",
+    "TikTok",
+    "Twitch",
+    "Facebook",
+    "Bilibili",
+    "Steam"
+  ],
+  "listName": "讀書",
+  "rewards": {
+    "S": [
+      10,
+      5,
+      0
+    ],
+    "M": [
+      20,
+      12,
+      0
+    ],
+    "L": [
+      35,
+      25,
+      5
+    ]
+  },
+  "defaultSize": "M",
+  "frames": {
+    "idle": 2,
+    "walk": 4,
+    "workout": 3,
+    "eat": 2,
+    "frown": 1,
+    "angry": 2,
+    "sick": 2,
+    "sleep": 2,
+    "levelup": 2
+  },
+  "speech": {
+    "精神飽滿": [
+      "今天狀態超好，一起衝！",
+      "再練一組！"
+    ],
+    "普通": [
+      "我陪你慢慢讀。"
+    ],
+    "無聊": [
+      "好無聊喔，一起做點正事？"
+    ],
+    "心情低迷": [
+      "陪我坐一下吧。"
+    ],
+    "虛弱": [
+      "肚子咕嚕叫了……"
+    ],
+    "生病": [
+      "咳咳……陪我唸一下書好不好？"
+    ],
+    "eat": [
+      "謝謝招待！"
+    ],
+    "levelup": [
+      "看！我又壯了一點！"
+    ],
+    "angry": [
+      "回來一起讀書吧！"
+    ],
+    "resume": [
+      "你回來了，繼續練！"
+    ]
+  },
+  "settlementSeconds": 60,
+  "arrivalDistance": 0.5,
+  "neutralPoses": {
+    "虛弱": "tired",
+    "心情低迷": "down",
+    "無聊": "stretch",
+    "精神飽滿": "proud",
+    "普通": "calm"
+  },
+  "appearance": {
+    "cardWidth": 250,
+    "taskWidth": 360,
+    "taskListHeight": 145,
+    "settingsWidth": 510,
+    "settingsHeight": 650,
+    "headWidth": 0.56,
+    "torsoWidth": 0.32,
+    "growth": 0.045,
+    "feetWidth": 0.13,
+    "liftHeight": 0.12,
+    "sickTilt": -55,
+    "sleepTilt": -10,
+    "stretchTilt": 7,
+    "benchWidth": 0.64,
+    "benchTopHeight": 0.1,
+    "benchLegWidth": 0.48,
+    "benchLegHeight": 0.12,
+    "benchYOffset": 0.16,
+    "foodWidth": 0.34,
+    "bubbleGap": 1.6,
+    "footSpacing": 0.1,
+    "footHeight": 0.18,
+    "stepHeight": 0.045,
+    "footOffset": 0.37,
+    "torsoRadius": 0.12,
+    "torsoHeight": 0.39,
+    "torsoOffset": 0.17,
+    "headOffset": 0.17,
+    "skinGreen": 0.83,
+    "skinBlue": 0.57,
+    "faceSize": 0.19,
+    "armSpacing": 0.77,
+    "armWidth": 0.1,
+    "armHeight": 0.2,
+    "armOffset": 0.15,
+    "bounce": 0.05,
+    "breath": 0.012,
+    "bandHeight": 0.07,
+    "bandOffset": 0.13,
+    "cardSpacing": 8,
+    "barLabelWidth": 68,
+    "taskSpacing": 12,
+    "rowSpacing": 8,
+    "sizePickerWidth": 60,
+    "keywordEditorHeight": 68,
+    "editorBorderOpacity": 0.3,
+    "bubbleInsetX": 12,
+    "bubbleInsetY": 7,
+    "bubbleRadius": 14,
+    "bubbleShadowOpacity": 0.12,
+    "bubbleShadowRadius": 2,
+    "bubbleShadowY": 1
+  },
+  "foodSymbols": {
+    "S": "🍪",
+    "M": "🍱",
+    "L": "🥩"
+  },
+  "importPrefixPattern": "^\\s*(?:(?:\\d+[.)、．]|[-*•▪●])\\s*)+",
+  "faces": {
+    "sleep": "–ᴗ–",
+    "frown": "•︵•",
+    "angry": "ˋ︿ˊ",
+    "sick": "×﹏×",
+    "eat": "•Ｏ•",
+    "levelup": "^ᴗ^",
+    "tired": "–﹏–",
+    "down": "•︵•",
+    "stretch": "•o•",
+    "proud": "^ᴗ^",
+    "calm": "•ᴗ•"
+  },
+  "companion": {
+    "focusSeconds": 1200,
+    "reps": 10,
+    "repSeconds": 1.5,
+    "clockSeconds": 0.25,
+    "headMin": 0.39,
+    "headHalfWidth": 0.29,
+    "heartSeconds": 2,
+    "firstVisitSeconds": 12,
+    "visitInterval": 90,
+    "wateringSeconds": 3,
+    "gardenX": 0.23,
+    "plants": [
+      "",
+      "🌱",
+      "🌿",
+      "🌷"
+    ],
+    "holidays": [
+      {
+        "month": 12,
+        "firstDay": 1,
+        "lastDay": 31,
+        "symbol": "🎄",
+        "effect": "snow"
+      },
+      {
+        "month": 10,
+        "firstDay": 24,
+        "lastDay": 31,
+        "symbol": "🎃"
+      },
+      {
+        "month": 1,
+        "firstDay": 1,
+        "lastDay": 3,
+        "symbol": "🎉",
+        "introducedIn": "1.2"
+      }
+    ]
+  },
+  "snow": {
+    "count": 13,
+    "leftEdge": 0.48,
+    "fallSeconds": 8.5,
+    "sway": 6.5,
+    "opacity": 0.88
+  },
+  "focusPresetVersion": 2,
+  "taskFocusMinutes": [10, 20, 30, 40, 50, 60],
+  "recap": { "retainedWeeks": 2, "postcardPixels": 1040, "cropWidth": 0.42, "cropHeight": 0.45, "cropCenterY": 0.22 },
+  "musePollSeconds": 30,
+  "museAppBundleID": "com.meta.endo",
+  "journal": {
+    "limit": 120, "basketCapacity": 6,
+    "crop": {"name":"陽台草莓", "symbol":"🍓", "reaction":"這是我自己種的草莓！"}
+  },
+  "weeklyLife": {
+    "alternates": [
+      {"weekday":2, "style":"duffle", "name":"蜂蜜牛角扣大衣", "fabric":"CA984D", "trim":"49382A"},
+      {"weekday":3, "style":"breton", "name":"海岸條紋衫", "fabric":"FFF4D8", "trim":"235B69"},
+      {"weekday":4, "style":"apron", "name":"草莓咖啡店圍裙", "fabric":"A44853", "trim":"FFE1B8"},
+      {"weekday":5, "style":"perfecto", "name":"午夜騎士外套", "fabric":"373C51", "trim":"DCE4ED"},
+      {"weekday":6, "style":"western", "name":"西部流蘇背心", "fabric":"9E603C", "trim":"F8D28E"}
+    ],
+    "gymKits": [
+      {"cut":"track", "name":"薄荷拉鍊訓練衫", "fabric":"22786F", "trim":"BDF1CF"},
+      {"cut":"jersey", "name":"莓紅籃球衣", "fabric":"AF4056", "trim":"FFF0CE"},
+      {"cut":"singlet", "name":"靛藍舉重連身衣", "fabric":"384D89", "trim":"F4B34F"}
+    ],
+    "pins": [
+      {"symbol":"leaf.fill", "color":"3A7655"},
+      {"symbol":"star.fill", "color":"956329"},
+      {"symbol":"heart.fill", "color":"BE5567"},
+      {"symbol":"moon.fill", "color":"62568C"}
+    ],
+    "juices": [
+      {"name":"柳橙汁", "symbol":"🍊", "color":"FF9D35"},
+      {"name":"西瓜汁", "symbol":"🍉", "color":"E66378"},
+      {"name":"奇異果汁", "symbol":"🥝", "color":"8DB74E"},
+      {"name":"鳳梨汁", "symbol":"🍍", "color":"F1C241"}
+    ],
+    "outfits": [
+      {"weekday": 2, "style": "knit", "name": "菱格針織衫", "fabric": "B9684B", "trim": "FFE4AC"},
+      {"weekday": 3, "style": "sailor", "name": "水手服", "fabric": "FCF1D4", "trim": "355B80"},
+      {"weekday": 4, "style": "overalls", "name": "園丁吊帶褲", "fabric": "456E5A", "trim": "E7BE77"},
+      {"weekday": 5, "style": "varsity", "name": "棒球外套", "fabric": "664F82", "trim": "FBEBC9"},
+      {"weekday": 6, "style": "aloha", "name": "扶桑花襯衫", "fabric": "247B84", "trim": "FFD39C"}
+    ],
+    "loungeStartMinute": 600, "loungeEndMinute": 1020,
+    "delayMin": 20, "delayMax": 90, "loungeSeconds": 90,
+    "previewSeconds": 18, "sipSeconds": 4
+  },
+  "dailyLife": {
+    "hygiene": {
+      "schedule": [
+        { "id": "morning", "startMinute": 420, "actions": ["brush", "washFace"] },
+        { "id": "eveningShower", "startMinute": 1290, "actions": ["shower"] },
+        { "id": "bedtime", "startMinute": 1335, "actions": ["brush", "washFace"] }
+      ],
+      "graceMinutes": 60,
+      "motionSeconds": 1.3,
+      "brush": { "label": "刷牙", "seconds": 12 },
+      "washFace": { "label": "洗臉", "seconds": 9 },
+      "shower": { "label": "洗澡", "seconds": 16 }
+    },
+    "exercises": [
+      {
+        "move": "fly",
+        "name": "啞鈴飛鳥"
+      },
+      {
+        "move": "bench",
+        "name": "槓鈴臥推"
+      },
+      {
+        "move": "curl",
+        "name": "二頭彎舉"
+      },
+      {
+        "move": "press",
+        "name": "肩上推舉"
+      },
+      {
+        "move": "lateral",
+        "name": "側平舉"
+      },
+      {
+        "move": "row",
+        "name": "俯身划船"
+      },
+      {
+        "move": "squat",
+        "name": "高腳杯深蹲"
+      },
+      {
+        "move": "triceps",
+        "name": "頭後臂屈伸"
+      }
+    ],
+    "previewReps": 4,
+    "tableWidth": 136,
+    "tableHeight": 57,
+    "meals": [
+      {
+        "id": "breakfast",
+        "name": "早餐",
+        "startMinute": 420,
+        "endMinute": 600,
+        "dishes": [
+          {
+            "name": "可頌",
+            "symbol": "🥐",
+            "reaction": "早安，今天的可頌好香。"
+          },
+          {
+            "name": "煎蛋",
+            "symbol": "🍳",
+            "reaction": "先吃一口蛋黃！"
+          },
+          {
+            "name": "牛奶",
+            "symbol": "🥛",
+            "reaction": "喝完就有精神啦。"
+          },
+          {
+            "name": "香蕉",
+            "symbol": "🍌",
+            "reaction": "香蕉剛剛好熟。"
+          }
+        ]
+      },
+      {
+        "id": "lunch",
+        "name": "午餐",
+        "startMinute": 690,
+        "endMinute": 840,
+        "dishes": [
+          {
+            "name": "便當",
+            "symbol": "🍱",
+            "reaction": "打開便當囉！"
+          },
+          {
+            "name": "麵條",
+            "symbol": "🍜",
+            "reaction": "呼嚕，麵條好滑。"
+          },
+          {
+            "name": "地瓜",
+            "symbol": "🍠",
+            "reaction": "這個好鬆軟喔。"
+          },
+          {
+            "name": "蘋果",
+            "symbol": "🍎",
+            "reaction": "喀滋，好脆！"
+          }
+        ]
+      },
+      {
+        "id": "dinner",
+        "name": "晚餐",
+        "startMinute": 1050,
+        "endMinute": 1230,
+        "dishes": [
+          {
+            "name": "飯糰",
+            "symbol": "🍙",
+            "reaction": "飯糰裡面藏了什麼？"
+          },
+          {
+            "name": "熱湯",
+            "symbol": "🍲",
+            "reaction": "呼，先吹一下！"
+          },
+          {
+            "name": "鮮蝦",
+            "symbol": "🍤",
+            "reaction": "這個尾巴好脆！"
+          },
+          {
+            "name": "草莓",
+            "symbol": "🍓",
+            "reaction": "最後一口留給甜點。"
+          }
+        ]
+      }
+    ],
+    "mealSatiety": 12,
+    "biteInterval": 75,
+    "eatingSeconds": 6
+  }
+}

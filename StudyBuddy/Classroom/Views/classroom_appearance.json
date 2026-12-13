@@ -1,0 +1,18 @@
+{
+  "seatWidth": 76,
+  "seatHeight": 66,
+  "seatGap": 3,
+  "rowGap": 5,
+  "sideInset": 2,
+  "baseInset": 2,
+  "screenMargin": 12,
+  "bubbleTextSize": 12,
+  "bubbleMaxWidth": 162,
+  "bubbleInsetX": 8,
+  "bubbleInsetY": 5,
+  "bubbleTail": 5,
+  "goalTextSize": 11,
+  "goalMaxWidth": 130,
+  "goalInset": 4,
+  "goalGap": 2
+}

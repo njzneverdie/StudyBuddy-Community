@@ -1,0 +1,40 @@
+{
+  "alphabet": "23456789ABCDEFGHJKLMNPQRSTUVWXYZ",
+  "codeLength": 8,
+  "maxSeats": 12,
+  "maxNameLength": 24,
+  "heartbeatSeconds": 8,
+  "awayAfterSeconds": 40,
+  "maxBodyBytes": 32768,
+  "serviceType": "_sb-classroom._tcp",
+  "path": "/v1/classroom",
+  "tunnelDomain": "trycloudflare.com",
+  "tunnelStartupSeconds": 90,
+  "messageLength": 60,
+  "bubbleSeconds": 45,
+  "pairingSeconds": 300,
+  "pairingLength": 6,
+  "messageIntervalSeconds": 2,
+  "displayRefreshSeconds": 2,
+  "directoryURL": "https://classroom.example.invalid",
+  "directoryLeaseSeconds": 1800,
+  "directoryRenewSeconds": 90,
+  "directoryRequestSeconds": 7,
+  "tunnelRetrySeconds": 10,
+  "tunnelMaxRetrySeconds": 90,
+  "directoryRecoverySeconds": 86400,
+  "tunnelGraceSeconds": 2,
+  "maxGoalLength": 80,
+  "maximumGoalLifetimeSeconds": 100800,
+  "furOptions": [
+    "cream",
+    "cocoa",
+    "honey"
+  ],
+  "outfitOptions": [
+    "natural",
+    "scarf",
+    "hoodie",
+    "jersey"
+  ]
+}

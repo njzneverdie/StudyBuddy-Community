@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CFBundleDevelopmentRegion</key>
+	<string>$(DEVELOPMENT_LANGUAGE)</string>
+	<key>CFBundleExecutable</key>
+	<string>$(EXECUTABLE_NAME)</string>
+	<key>CFBundleIdentifier</key>
+	<string>$(PRODUCT_BUNDLE_IDENTIFIER)</string>
+	<key>CFBundleInfoDictionaryVersion</key>
+	<string>6.0</string>
+	<key>CFBundleName</key>
+	<string>$(PRODUCT_NAME)</string>
+	<key>CFBundlePackageType</key>
+	<string>APPL</string>
+	<key>CFBundleShortVersionString</key>
+	<string>$(MARKETING_VERSION)</string>
+	<key>CFBundleURLTypes</key>
+	<array>
+		<dict>
+			<key>CFBundleURLName</key>
+			<string>org.studybuddycommunity.StudyBuddy.room</string>
+			<key>CFBundleURLSchemes</key>
+			<array>
+				<string>studybuddy</string>
+			</array>
+		</dict>
+	</array>
+	<key>CFBundleVersion</key>
+	<string>$(CURRENT_PROJECT_VERSION)</string>
+	<key>LSUIElement</key>
+	<true/>
+	<key>NSBluetoothAlwaysUsageDescription</key>
+	<string>StudyBuddy 使用藍牙，將桌寵的動作傳給你已配對的 iPhone，讓小工具更新。</string>
+	<key>NSBonjourServices</key>
+	<array>
+		<string>_sb-readroom._tcp</string>
+		<string>_sb-readroom._udp</string>
+		<string>_sb-classroom._tcp</string>
+	</array>
+	<key>NSLocalNetworkUsageDescription</key>
+	<string>讓原有的附近雙人讀書室尋找同一個網路上的朋友。</string>
+	<key>NSRemindersFullAccessUsageDescription</key>
+	<string>StudyBuddy 會讀寫你選的讀書清單，完成待辦時餵食角色。</string>
+</dict>
+</plist>

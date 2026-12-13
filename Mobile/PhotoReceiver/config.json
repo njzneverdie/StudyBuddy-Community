@@ -1,0 +1,18 @@
+{
+  "bundleIdentifier": "org.studybuddycommunity.StudyBuddy.pocket",
+  "transports": ["wired", "localNetwork"],
+  "pollSeconds": 25,
+  "commandTimeoutSeconds": 12,
+  "leaseClockLeadSeconds": 5,
+  "photoTimeoutSeconds": 300,
+  "batchSize": 8,
+  "manifestByteLimit": 8388608,
+  "hashChunkBytes": 1048576,
+  "imageExtensions": [
+    "heic", "heif", "heics", "heifs", "hif", "jpg", "jpeg", "jpe", "png",
+    "apng", "gif", "webp", "tif", "tiff", "avif", "jxl", "jp2", "jpf",
+    "jpx", "bmp", "dib", "ico", "icns", "dng", "raw", "arw", "cr2", "cr3",
+    "nef", "nrw", "orf", "raf", "rw2", "srw", "pef", "x3f", "3fr", "mos",
+    "erf", "dcr", "kdc", "mrw", "rwl", "sr2", "srf", "iiq", "fff"
+  ]
+}

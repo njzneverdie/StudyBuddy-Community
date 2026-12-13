@@ -1,0 +1,337 @@
+<!doctype html>
+<html lang="zh-Hant" data-app="StudyBuddyClassroom">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light dark"><meta name="referrer" content="no-referrer">
+<title>StudyBuddy · 自習教室</title>
+<style>
+:root{font-family:system-ui,-apple-system,sans-serif;color:#233c34;background:#f5f3e8;color-scheme:light}
+*{box-sizing:border-box}
+body{margin:0;min-height:100svh;background:linear-gradient(160deg,#f2f1de, #fffaf1 64%)}
+main{max-width:32rem;margin:auto;padding:clamp(2rem,8vh,5rem) 1.4rem 3rem}
+header{display:flex;align-items:center;gap:.6rem;font-weight:700;color:#496252}
+header span{border-radius:50%;width:.8rem;height:.8rem;background:#91ad66}
+h1{font-size:clamp(2.3rem,9vw,3.4rem);line-height:1.15;letter-spacing:-.05em;margin:2.4rem 0 1.5rem}
+form,.card{background:#fffcf5;border:1px solid #d1d8c7;border-radius:20px;padding:1.3rem}
+label{display:block;font-weight:650;margin:.2rem 0 .45rem}
+input,button{font:inherit;min-height:46px;border-radius:10px;width:100%}
+input{border:1px solid #abb8a4;padding:.65rem .8rem;background:#fff;color:#18382c;margin-bottom:1rem}
+button{font-weight:650;border:1px solid #285242;background:#285242;color:white;padding:.65rem;cursor:pointer}
+button:disabled{opacity:.55;cursor:wait}.secondary{color:#285242;background:transparent;margin-top:.65rem}
+.danger{color:#844139;border-color:#a28070}
+h2{font-size:1.1rem;margin:0 0 .8rem}
+ul{list-style:none;padding:0;margin:0 0 1rem}li{display:flex;gap:1rem;justify-content:space-between;padding:.7rem 0;border-bottom:1px solid #e2e6d9}li small{color:#596a5e;flex-shrink:0}#desk,li span,#feedback{overflow-wrap:anywhere;min-width:0}#pin{letter-spacing:.14em;font-size:1.5rem}#feedback{min-height:1.5rem;line-height:1.55}
+[hidden]{display:none!important}button:focus-visible,input:focus-visible{outline:3px solid #b88246;outline-offset:2px}
+details{margin:0 0 1rem}summary{cursor:pointer;padding:.65rem 0;font-weight:650}
+select{font:inherit;color:#18382c;background:#fff;border:1px solid #abb8a4;border-radius:10px;min-height:44px;width:100%;padding:.4rem}
+.choices{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:.7rem;margin-bottom:.8rem}
+.check{display:flex;align-items:center;gap:.5rem;min-height:44px;font-weight:500}
+.check input{width:1.25rem;min-height:0;height:1.25rem;margin:0}
+.preview{display:flex;gap:.65rem;align-items:center;margin:.45rem 0;color:#496252}
+.avatar{display:block;position:relative;flex:none;width:3.3rem;height:3.3rem;border-radius:17px;overflow:hidden;background:#eeeadd}
+.avatar img{width:120%;height:120%;position:absolute;left:-10%;bottom:0;object-fit:contain}
+.avatar.cocoa img{filter:sepia(.92) saturate(1.35) hue-rotate(-24deg) brightness(.7)}.avatar.honey img{filter:sepia(.8) saturate(1.6) hue-rotate(-15deg) brightness(.95)}
+.avatar i{position:absolute;display:block;left:44%;top:67%;width:27%;height:22%;pointer-events:none}
+.avatar.scarf i{top:66%;left:39%;width:35%;height:14%;background:#a74333;clip-path:polygon(0 0,100% 12%,79% 48%,40% 65%,16% 100%,24% 50%)}
+.avatar.hoodie i{background:#597e74;border-top:3px solid #345a51;border-radius:40% 40% 25% 25%;box-shadow:0 1px 0 #3c554c}
+.avatar.jersey i{background:linear-gradient(100deg,#a6424f 42%,#fff1ce 42% 54%,#a6424f 54%);clip-path:polygon(12% 0,34% 10%,66% 10%,85% 0,100% 85%,0 100%)}
+.avatar b{display:block;text-align:center;font-size:2rem;line-height:3.3rem}.preview .avatar{width:4rem;height:4rem}
+#seats li{gap:.6rem;align-items:center}.seat-copy{flex:1;min-width:0;overflow-wrap:anywhere}.seat-copy span{font-weight:650}.goal{margin:.25rem 0 0;color:#425447;font-size:.9rem}.goal.done{color:#296948}
+#memberSlot{margin:.7rem 0}#edit{margin-bottom:.3rem}
+#nativeEntry{font-size:.9rem;color:#496252;margin:.85rem 0 0}#nativeEntry p{margin:0}
+#nativeLink{display:inline-flex;align-items:center;min-height:44px;color:#285242;font-weight:650}
+</style>
+<main>
+<header><span></span>StudyBuddy</header>
+<h1>自習教室</h1>
+<form id="entry">
+<label for="code">房間碼</label><input id="code" required autocapitalize="characters" autocomplete="off" spellcheck="false">
+<label for="nickname">課桌上的名字</label><input id="nickname" required autocomplete="nickname">
+<details><summary>吉娃娃穿搭與今日目標</summary><div id="entrySlot"><div id="editor">
+<div class="preview" id="preview"></div>
+<div class="choices"><div><label for="fur">毛色</label><select id="fur"></select></div>
+<div><label for="outfit">穿搭</label><select id="outfit"></select></div></div>
+<label for="goal">今日目標（同學可見）</label><input id="goal" placeholder="今天想完成什麼？" autocomplete="off">
+<label class="check"><input type="checkbox" id="goalDone">今天的目標已完成</label>
+<button type="button" id="save" hidden>儲存穿搭與目標</button>
+</div></div></details>
+<button>加入教室</button>
+<div id="nativeEntry" hidden><p>想在 iPhone 主畫面看教室，可以用已安裝的 App 入座。</p>
+<a id="nativeLink">在 StudyBuddy App 開啟</a></div>
+</form>
+<section id="inside" class="card" hidden>
+<h2 id="desk"></h2><ul id="seats"></ul>
+<button type="button" class="secondary" id="edit" aria-expanded="false">編輯我的穿搭與目標</button><div id="memberSlot"></div>
+<button type="button" id="presence">暫時離開 · 保留座位</button>
+<button type="button" class="secondary" id="pair">取得 Mac 留言配對碼</button>
+<p id="pairBox" hidden>點 Mac 上自己的吉娃娃，輸入此一次性配對碼。<br><strong id="pin"></strong></p>
+<button type="button" class="secondary danger" id="exit">永久離開教室</button>
+<div id="confirmation" hidden><p>離開後，你的課桌會移除。</p><button type="button" class="danger" id="remove">確認永久離開</button><button type="button" class="secondary" id="cancel">留下來</button></div>
+</section>
+<p id="feedback" role="status" aria-live="polite"></p>
+</main>
+<script>
+'use strict';
+const rules=__CLASSROOM_RULES__;
+const el=id=>document.getElementById(id);
+const storeKey='StudyBuddy.classroom.membership.v1';
+const freshID=()=>crypto.randomUUID();
+let member=null, seats=[], busy=false, pairing=false, pinTimer, confirmedFor=null;
+const appleEpoch=Date.UTC(2001,0,1)/1000;
+const lookLabels={cream:'奶油色',cocoa:'可可色',honey:'蜂蜜色',natural:'原本毛皮',scarf:'圍巾',hoodie:'連帽衫',jersey:'球衣'};
+for(const [key,values] of [['fur',rules.furOptions],['outfit',rules.outfitOptions]]){
+  for(const value of values)el(key).add(new Option(lookLabels[value]||value,value));
+}
+const graphemes=typeof Intl.Segmenter==='function'?new Intl.Segmenter(undefined,{granularity:'grapheme'}):null;
+let editBase=null, serverAt=0, receivedAt=0, goalTimer;
+function normalized(profile){
+  const look=profile?.look,goal=profile?.goal;
+  return {look:{fur:rules.furOptions.includes(look?.fur)?look.fur:rules.furOptions[0],
+    outfit:rules.outfitOptions.includes(look?.outfit)?look.outfit:rules.outfitOptions[0]},
+    goal:typeof goal?.text==='string'&&Number.isFinite(goal.expiresAt)?{text:goal.text,done:goal.done===true,expiresAt:goal.expiresAt}:null};
+}
+function matchingProfile(a,b){return JSON.stringify(normalized(a))===JSON.stringify(normalized(b));}
+function nowOnHost(){return serverAt?serverAt+(performance.now()-receivedAt)/1000:Date.now()/1000-appleEpoch;}
+function liveGoal(profile){const g=normalized(profile).goal;return g&&g.expiresAt>nowOnHost()?g:null;}
+function nextMidnight(){const next=new Date();next.setHours(24,0,0,0);return next.getTime()/1000-appleEpoch;}
+function titleOf(id,value){return [...el(id).options].find(option=>option.value===value)?.textContent||'';}
+function avatar(look){
+  const dog=document.createElement('div');
+  dog.className='avatar '+look.fur+' '+look.outfit;
+  dog.setAttribute('role','img');dog.setAttribute('aria-label',titleOf('fur',look.fur)+'吉娃娃，'+titleOf('outfit',look.outfit));
+  const fallback=document.createElement('b');fallback.textContent='🐕';fallback.hidden=!!rules.dogImage;dog.append(fallback);
+  if(rules.dogImage){const img=document.createElement('img');img.alt='';img.src=rules.dogImage;
+    img.onerror=()=>{img.hidden=true;fallback.hidden=false;};dog.append(img);}
+  dog.append(document.createElement('i'));return dog;
+}
+function draftLook(){return {fur:el('fur').value,outfit:el('outfit').value};}
+function preview(){
+  const look=draftLook();el('preview').replaceChildren(avatar(look),document.createTextNode(titleOf('fur',look.fur)+' · '+titleOf('outfit',look.outfit)));
+  el('goalDone').disabled=!el('goal').value.trim();if(el('goalDone').disabled)el('goalDone').checked=false;
+}
+function fillEditor(profile){
+  const clean=normalized(profile),goal=liveGoal(clean);
+  el('fur').value=clean.look.fur;el('outfit').value=clean.look.outfit;
+  el('goal').value=goal?.text||'';el('goalDone').checked=!!goal?.done;preview();
+}
+function readDraft(){
+  const text=el('goal').value.trim();
+  if((graphemes?[...graphemes.segment(text)].length:Array.from(text).length)>rules.maxGoalLength){
+    message('今日目標最多 '+rules.maxGoalLength+' 個字。');el('goal').focus();return null;
+  }
+  return {look:draftLook(),goal:text?{text,done:el('goalDone').checked,expiresAt:nextMidnight()}:null};
+}
+function receiveRoster(reply){
+  if(Number.isFinite(reply.serverTime)){serverAt=reply.serverTime;receivedAt=performance.now();}
+  seats=reply.seats;
+  clearTimeout(goalTimer);
+  const deadlines=seats.map(seat=>liveGoal(seat.profile)?.expiresAt).filter(Number.isFinite);
+  if(deadlines.length)goalTimer=setTimeout(()=>{receiveRoster({seats});render();},Math.max(1,Math.ceil((Math.min(...deadlines)-nowOnHost())*1000)));
+}
+function readMember(){
+  try{return JSON.parse(localStorage.getItem(storeKey));}catch{return null;}
+}
+function same(a,b){
+  return !a||!b ? a===b : a.id===b.id&&a.code===b.code&&a.credential===b.credential&&a.sequence===b.sequence&&a.pending===b.pending;
+}
+function adopt(next){
+  if(member?.id!==next?.id||member?.code!==next?.code){
+    seats=[];editBase=null;confirmedFor=null;el('confirmation').hidden=true;clearPin();clearTimeout(goalTimer);
+    if(member&&!next&&member.pending!=='join')fillEditor(null);
+  }
+  member=next;
+}
+adopt(readMember());
+// Only hold the cross-tab lock around local storage, never during a network request.
+async function commit(expected,next){
+  function write(){
+    const saved=readMember();
+    if(!same(saved,expected)){adopt(saved);render();return false;}
+    if(next===null)localStorage.removeItem(storeKey);else localStorage.setItem(storeKey,JSON.stringify(next));
+    adopt(next);render();return true;
+  }
+  return navigator.locks ? navigator.locks.request(storeKey,write) : write();
+}
+function message(value){el('feedback').textContent=value;}
+function roomCode(){
+  const code=el('code').value.trim().toUpperCase().replace(/[-\s]/g,'');
+  return code.length===rules.codeLength&&[...code].every(letter=>rules.alphabet.includes(letter))?code:null;
+}
+function updateNativeLink(){
+  const code=member?null:roomCode();el('nativeEntry').hidden=!code;
+  if(code)el('nativeLink').href='studybuddy-pocket://classroom?code='+encodeURIComponent(code);
+  else el('nativeLink').removeAttribute('href');
+}
+function render(){
+  el('entry').hidden=!!member;el('inside').hidden=!member;
+  updateNativeLink();
+  const slot=el(member?'memberSlot':'entrySlot');
+  if(el('editor').parentElement!==slot)slot.append(el('editor'));
+  el('editor').hidden=!!member&&!editBase;el('save').hidden=!member;
+  el('edit').textContent=editBase?'取消編輯':'編輯我的穿搭與目標';el('edit').setAttribute('aria-expanded',String(!!editBase));
+  if(!member||member.pending||member.away)clearPin();
+  if(!member)return;
+  el('desk').textContent=member.name+'的教室';
+  el('seats').replaceChildren(...seats.map(seat=>{
+    const li=document.createElement('li'),name=document.createElement('span'),status=document.createElement('small');
+    name.textContent=seat.name;status.textContent=seat.isAway?'暫離 · 保留座位':'正在讀書';
+    const profile=normalized(seat.profile),desc=document.createElement('div');desc.className='seat-copy';desc.append(name);
+    const goal=liveGoal(profile);
+    if(goal){const note=document.createElement('p');note.className=goal.done?'goal done':'goal';
+      note.textContent=(goal.done?'已完成 · ':'今日目標 · ')+goal.text;desc.append(note);}
+    li.append(avatar(profile.look),desc,status);return li;
+  }));
+  el('presence').textContent=member.away?'回到原座位':'暫時離開 · 保留座位';
+  el('presence').disabled=!!member.pending;
+  el('edit').disabled=!!member.pending;el('save').disabled=!!member.pending;
+  el('exit').disabled=member.pending==='leave';el('pair').disabled=!!member.pending||member.away||pairing;
+}
+const words={invalidRoom:'房間碼已失效，請向房主確認。',full:'教室已滿。',unauthorized:'這個座位的連線資料已失效。',notMember:'此座位已移除。',invalidRequest:'請檢查房間碼和名字。',invalidProfile:'無法儲存這個目標，請縮短文字並檢查特殊字元。'};
+async function request(current,action){
+  const result=await fetch(rules.path,{method:'POST',redirect:'error',cache:'no-store',signal:AbortSignal.timeout(rules.heartbeatSeconds*2000),
+    headers:{'Content-Type':'application/json'},body:JSON.stringify({action,code:current.code,memberID:current.id,
+      credential:current.credential,name:current.name,sequence:current.sequence,
+      profile:action==='join'||action==='profile'?current.profile:undefined})});
+  const reply=await result.json();
+  if(!reply.error&&(!result.ok||!Array.isArray(reply.seats)))throw Error('Invalid classroom response');
+  return reply;
+}
+async function settleStale(current,reply){
+  // Ask the host for the actual record when the old response only included an error.
+  const state=Number.isSafeInteger(reply.membershipSequence)?reply:await request(current,'poll');
+  if(state.error&&state.error!=='stale'){
+    if(['invalidRoom','unauthorized','notMember'].includes(state.error)&&await commit(current,null)){
+      message(state.error==='notMember'&&current.pending==='leave'?'已離開教室，課桌已移除。':words[state.error]);
+    }
+    return;
+  }
+  const seat=state.seats?.find(seat=>seat.id.toLowerCase()===current.id.toLowerCase());
+  if(!seat)return;
+  const sequence=Math.max(current.sequence,Number.isSafeInteger(state.membershipSequence)?state.membershipSequence:0);
+  const settled=current.pending==='join'||(current.pending==='away'&&seat.isAway)||(current.pending==='back'&&!seat.isAway)
+    ||(current.pending==='profile'&&matchingProfile(current.profile,seat.profile));
+  const retry=!settled&&current.pending!=='profile'&&!current.retried&&sequence<Number.MAX_SAFE_INTEGER;
+  const next={...current,sequence:retry?sequence+1:sequence,pending:retry?current.pending:null,away:seat.isAway,retried:retry,profile:normalized(seat.profile)};
+  if(await commit(current,next)){
+    receiveRoster(state);
+    if(!retry&&!settled)message('已取回座位狀態，請再選一次操作。');
+  }
+}
+async function sync(){
+  if(busy)return;
+  adopt(readMember());
+  if(!member){render();return;}
+  busy=true;
+  const current={...member},action=current.pending||'poll';
+  try{
+    const reply=await request(current,action);
+    if(!same(readMember(),current))return;
+    if(reply.error==='stale'){
+      await settleStale(current,reply);
+    }else if(reply.error){
+      if(['invalidRoom','unauthorized','notMember'].includes(reply.error)||
+        (action==='join'&&['full','invalidRequest','invalidProfile'].includes(reply.error))){
+        if(await commit(current,null))message(action==='leave'&&reply.error==='notMember'?'已離開教室，課桌已移除。':words[reply.error]);
+      }else if(action==='profile'&&['invalidRequest','invalidProfile'].includes(reply.error)){
+        const state=await request(current,'poll'),own=state.seats?.find(s=>s.id.toLowerCase()===current.id.toLowerCase());
+        if(own&&await commit(current,{...current,pending:null,profile:normalized(own.profile)})){
+          receiveRoster(state);message(words.invalidProfile);}
+      }else message(words[reply.error]||'暫時連不上，會自動重試。');
+    }else if(action==='leave'){
+      if(await commit(current,null))message('已離開教室，課桌已移除。');
+    }else{
+      const own=reply.seats.find(seat=>seat.id.toLowerCase()===current.id.toLowerCase());
+      if(!own)throw Error('Missing own seat');
+      const sequence=Math.max(current.sequence,Number.isSafeInteger(reply.membershipSequence)?reply.membershipSequence:0);
+      if(current.pending||current.away!==own.isAway||sequence!==current.sequence||!matchingProfile(current.profile,own.profile)){
+        if(!await commit(current,{...current,pending:null,away:own.isAway,sequence,retried:false,profile:normalized(own.profile)}))return;
+      }
+      receiveRoster(reply);
+      message(own.isAway?'已保留課桌，回來時會坐回原位。':'已連上教室。');
+    }
+  }catch{
+    if(same(readMember(),current))message(action==='leave'?'離開待送出。恢復連線後會移除課桌。':'暫時連不上。恢復連線後會自動重試。');
+  }finally{
+    busy=false;adopt(readMember());render();
+    if(member?.pending&&!same(member,current))void sync();
+  }
+}
+async function change(action){
+  const shown=member,current=readMember();
+  if(!shown||!current||shown.id!==current.id)return;
+  if(action==='toggle'){
+    if(current.pending)return;
+    action=current.away?'back':'away';
+  }
+  if(current.pending==='leave')return;
+  if(await commit(current,{...current,pending:action,sequence:current.sequence+1,retried:false}))void sync();
+}
+window.addEventListener('storage',event=>{
+  if(event.key!==storeKey&&event.key!==null)return;
+  const previous=member;
+  adopt(readMember());render();
+  if(!member&&previous)message(previous.pending==='leave'?'已離開教室，課桌已移除。':'這個瀏覽器的座位連線已結束。');
+  else if(member&&!same(member,previous))void sync();
+});
+function clearPin(){clearTimeout(pinTimer);el('pin').textContent='';el('pairBox').hidden=true;}
+el('pair').onclick=async()=>{
+  if(!member||member.pending||member.away||pairing)return;
+  const current={...member};pairing=true;clearPin();render();
+  try{
+    const result=await fetch(rules.path,{method:'POST',redirect:'error',cache:'no-store',signal:AbortSignal.timeout(rules.heartbeatSeconds*2000),
+      headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'pairing',code:current.code,memberID:current.id,credential:current.credential,sequence:current.sequence})});
+    const reply=await result.json();
+    if(!member||member.id!==current.id||member.sequence!==current.sequence||document.hidden)return;
+    if(!result.ok||!reply.pairingCode||typeof reply.pairingExpiresAt!=='number')throw Error();
+    const left=typeof reply.serverTime==='number' ? (reply.pairingExpiresAt-reply.serverTime)*1000
+      : (reply.pairingExpiresAt+978307200)*1000-Date.now();
+    if(!(left>0))throw Error();
+    el('pin').textContent=reply.pairingCode;el('pairBox').hidden=false;pinTimer=setTimeout(clearPin,left);
+  }catch{message('無法取得配對碼，請確認仍在座後重試。');}
+  finally{pairing=false;render();}
+};
+el('nickname').maxLength=rules.maxNameLength;
+el('code').oninput=updateNativeLink;
+el('fur').onchange=el('outfit').onchange=el('goal').oninput=preview;
+el('edit').onclick=()=>{
+  if(member?.pending)return;
+  if(editBase)editBase=null;else{
+    const current=readMember();if(!current||current.id!==member?.id)return;
+    editBase={...current,day:nextMidnight()};fillEditor(current.profile);
+  }
+  render();if(editBase)el('fur').focus();
+};
+el('save').onclick=async()=>{
+  if(!editBase)return;
+  const current=readMember();
+  if(!same(editBase,current)||!matchingProfile(editBase.profile,current?.profile)||editBase.day!==nextMidnight()){
+    editBase=null;adopt(current);render();message('座位或日期已更新，請重新開啟編輯。');return;
+  }
+  const profile=readDraft();if(!profile)return;
+  editBase=null;
+  if(await commit(current,{...current,profile,pending:'profile',sequence:current.sequence+1,retried:false}))void sync();
+  else message('座位已更新，請重新開啟編輯。');
+};
+function readInvitation(){
+  if(location.hash.length<2)return;
+  if(!member){el('code').value=location.hash.slice(1);updateNativeLink();}
+  history.replaceState(null,'',location.pathname);
+}
+readInvitation();
+window.addEventListener('hashchange',readInvitation);
+el('entry').onsubmit=async e=>{
+  e.preventDefault();const name=el('nickname').value.trim(),code=roomCode();
+  if(!name||!code){message('請輸入完整的房間碼和暱稱。');return;}
+  const profile=readDraft();if(!profile)return;
+  try{await commit(null,{name,code,id:freshID(),credential:freshID()+freshID(),sequence:1,pending:'join',away:false,profile});}
+  catch{message('請用 Safari 開啟 HTTPS 教室連結，並允許儲存這次的座位。');return;}
+  render();void sync();
+};
+el('presence').onclick=()=>change('toggle');
+el('exit').onclick=()=>{confirmedFor=member?.id;el('confirmation').hidden=false;};
+el('cancel').onclick=()=>{el('confirmation').hidden=true;};
+el('remove').onclick=()=>{el('confirmation').hidden=true;if(member?.id===confirmedFor)void change('leave');confirmedFor=null;};
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)void sync();else clearPin();});
+window.addEventListener('online',()=>void sync());
+preview();render();void sync();setInterval(()=>{if(!document.hidden)void sync();},rules.heartbeatSeconds*1000);
+</script>
+</html>

@@ -1,0 +1,7 @@
+{
+  "name": "studybuddy-classroom-directory",
+  "private": true,
+  "type": "module",
+  "scripts": { "build": "node build.mjs", "test": "node --test directory.test.mjs" },
+  "dependencies": { "@netlify/blobs": "11.1.13" }
+}

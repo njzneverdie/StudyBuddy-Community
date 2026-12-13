@@ -1,0 +1,243 @@
+name: StudyBuddy
+options:
+  deploymentTarget:
+    macOS: "14.0"
+    iOS: "17.0"
+schemes:
+  StudyBuddy:
+    build:
+      targets:
+        StudyBuddy: all
+    run:
+      config: Debug
+  StudyBuddyPocket:
+    build:
+      targets:
+        StudyBuddyPocket: all
+    run:
+      config: Debug
+    test:
+      targets: [PocketUITests]
+  StudyBuddyPocketPersonal:
+    build:
+      targets:
+        StudyBuddyPocketPersonal: all
+    run:
+      config: Debug
+targets:
+  StudyBuddy:
+    type: application
+    platform: macOS
+    sources:
+      - StudyBuddy
+      - Mobile/Shared/ClassroomAvatarView.swift
+    postBuildScripts:
+      - name: Bundle paired iPhone USB receiver
+        inputFiles:
+          - $(SRCROOT)/Mobile/USB/install.py
+          - $(SRCROOT)/Mobile/USB/USBReceiver.swift
+          - $(SRCROOT)/Mobile/USB/config.json
+          - $(SRCROOT)/Mobile/Shared/config.json
+          - $(SRCROOT)/StudyBuddy/Engine/CompanionSnapshot.swift
+          - $(SRCROOT)/StudyBuddy/Engine/PhoneReaction.swift
+          - $(SRCROOT)/project.yml
+        outputFiles:
+          - $(TARGET_BUILD_DIR)/$(CONTENTS_FOLDER_PATH)/Helpers/StudyBuddyUSBReceiver
+          - $(TARGET_BUILD_DIR)/$(CONTENTS_FOLDER_PATH)/Resources/USBRelay/install.py
+          - $(TARGET_BUILD_DIR)/$(CONTENTS_FOLDER_PATH)/Resources/USBRelay/config.json
+          - $(TARGET_BUILD_DIR)/$(CONTENTS_FOLDER_PATH)/Resources/USBRelay/phone-config.json
+          - $(TARGET_BUILD_DIR)/$(CONTENTS_FOLDER_PATH)/Resources/USBRelay/relay-manifest.json
+        script: |
+          /usr/bin/python3 -B "$SRCROOT/Mobile/USB/install.py" package --contents "$TARGET_BUILD_DIR/$CONTENTS_FOLDER_PATH" --release "$MARKETING_VERSION ($CURRENT_PROJECT_VERSION)" --architectures "$ARCHS"
+    info:
+      path: StudyBuddy/App/Info.plist
+      properties:
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        LSUIElement: true
+        NSBluetoothAlwaysUsageDescription: StudyBuddy 使用藍牙，將桌寵的動作傳給你已配對的 iPhone，讓小工具更新。
+        NSRemindersFullAccessUsageDescription: StudyBuddy 會讀寫你選的讀書清單，完成待辦時餵食角色。
+        NSLocalNetworkUsageDescription: 讓原有的附近雙人讀書室尋找同一個網路上的朋友。
+        NSBonjourServices: [_sb-readroom._tcp, _sb-readroom._udp, _sb-classroom._tcp]
+        CFBundleURLTypes:
+          - CFBundleURLName: org.studybuddycommunity.StudyBuddy.room
+            CFBundleURLSchemes: [studybuddy]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: org.studybuddycommunity.StudyBuddy
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        SWIFT_VERSION: "5.0"
+        GENERATE_INFOPLIST_FILE: NO
+        INFOPLIST_KEY_LSUIElement: YES
+        INFOPLIST_KEY_NSRemindersFullAccessUsageDescription: "StudyBuddy 會讀寫你選的讀書清單，完成待辦時餵食角色。"
+        ENABLE_APP_SANDBOX: NO
+        CODE_SIGN_IDENTITY: "-"
+        MARKETING_VERSION: "2.24.0"
+        CURRENT_PROJECT_VERSION: "55"
+
+  StudyBuddyPocket:
+    type: application
+    platform: iOS
+    sources: &phoneSources
+      - StudyBuddy/Classroom/ClassroomWire.swift
+      - StudyBuddy/Classroom/ClassroomTransport.swift
+      - StudyBuddy/Classroom/classroom.json
+      - Mobile/Phone
+      - StudyBuddy/Engine/NearbySceneWire.swift
+      - StudyBuddy/Resources/Icons.xcassets
+      - Mobile/Shared
+      - StudyBuddy/Engine/CompanionSnapshot.swift
+      - StudyBuddy/Pet/PetPosture.swift
+      - StudyBuddy/Pet/SceneArtTypes.swift
+      - StudyBuddy/Pet/HobbyProps.swift
+      - StudyBuddy/Pet/WashProps.swift
+      - StudyBuddy/Pet/ExerciseView.swift
+      - StudyBuddy/Pet/BuffetView.swift
+      - StudyBuddy/Pet/WeekdayClothes.swift
+      - StudyBuddy/Pet/LoungeView.swift
+      - StudyBuddy/Engine/PhoneReaction.swift
+      - path: StudyBuddy/Resources/Chihuahua
+        includes: ["dog_*_*.png", "exercise_head.png"]
+        buildPhase: resources
+    dependencies:
+      - target: PocketWidget
+        embed: true
+      - target: UsageMonitor
+        embed: true
+    info:
+      path: Mobile/Phone/Info.plist
+      properties:
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        StudyBuddyKeychainGroup: $(AppIdentifierPrefix)$(STUDYBUDDY_SHARED_KEYCHAIN)
+        CFBundleURLTypes:
+          - CFBundleURLName: org.studybuddycommunity.StudyBuddy.pocket.classroom
+            CFBundleURLSchemes: [studybuddy-pocket]
+        NSLocalNetworkUsageDescription: 使用附近連線功能時尋找區域網路上的裝置。
+        NSBonjourServices: [_sb-classroom._tcp]
+        UIFileSharingEnabled: true
+        LSSupportsOpeningDocumentsInPlace: true
+        NSPhotoLibraryUsageDescription: StudyBuddy 讀取你啟用同步後新加入相簿的照片，將你允許的原圖儲存到自己配對的 Mac。
+        PHPhotoLibraryPreventAutomaticLimitedAccessAlert: true
+        NSBluetoothAlwaysUsageDescription: StudyBuddy 會在附近接收你 Mac 吉娃娃的動作，即使你在主畫面也能更新小工具。
+        UIBackgroundModes: [processing, bluetooth-central]
+        BGTaskSchedulerPermittedIdentifiers: ["$(PRODUCT_BUNDLE_IDENTIFIER).prepare-photos"]
+        UILaunchScreen: {}
+        UIApplicationSceneManifest:
+          UIApplicationSupportsMultipleScenes: false
+        CFBundleDisplayName: StudyBuddy
+    settings:
+      base: &phoneSettings
+        PRODUCT_BUNDLE_IDENTIFIER: org.studybuddycommunity.StudyBuddy.pocket
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        CODE_SIGN_ENTITLEMENTS: Mobile/Phone/Phone.entitlements
+        SWIFT_VERSION: "5.0"
+        TARGETED_DEVICE_FAMILY: "1,2"
+        MARKETING_VERSION: "2.16.1"
+        CURRENT_PROJECT_VERSION: "39"
+
+  PocketWidget:
+    type: app-extension
+    platform: iOS
+    sources: &widgetSources
+      - StudyBuddy/Classroom/ClassroomWire.swift
+      - StudyBuddy/Classroom/ClassroomTransport.swift
+      - StudyBuddy/Classroom/classroom.json
+      - Mobile/Widget
+      - Mobile/Shared
+      - StudyBuddy/Engine/CompanionSnapshot.swift
+      - StudyBuddy/Pet/PetPosture.swift
+      - StudyBuddy/Pet/SceneArtTypes.swift
+      - StudyBuddy/Pet/HobbyProps.swift
+      - StudyBuddy/Pet/WashProps.swift
+      - StudyBuddy/Pet/ExerciseView.swift
+      - StudyBuddy/Pet/BuffetView.swift
+      - StudyBuddy/Pet/WeekdayClothes.swift
+      - StudyBuddy/Pet/LoungeView.swift
+      - StudyBuddy/Engine/PhoneReaction.swift
+      - path: StudyBuddy/Resources/Chihuahua
+        includes: ["dog_*_*.png", "exercise_head.png"]
+        buildPhase: resources
+    info:
+      path: Mobile/Widget/Info.plist
+      properties:
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.widgetkit-extension
+        StudyBuddyKeychainGroup: $(AppIdentifierPrefix)$(STUDYBUDDY_SHARED_KEYCHAIN)
+    settings:
+      base: &widgetSettings
+        PRODUCT_BUNDLE_IDENTIFIER: org.studybuddycommunity.StudyBuddy.pocket.widget
+        CODE_SIGN_ENTITLEMENTS: Mobile/Widget/Widget.entitlements
+        SWIFT_VERSION: "5.0"
+        TARGETED_DEVICE_FAMILY: "1,2"
+        MARKETING_VERSION: "2.16.1"
+        CURRENT_PROJECT_VERSION: "39"
+
+  UsageMonitor:
+    type: app-extension
+    platform: iOS
+    sources:
+      - Mobile/Monitor
+      - path: Mobile/Shared
+        excludes: ["CompanionPortrait.swift", "CompanionSceneView.swift", "Classroom*.swift"]
+      - StudyBuddy/Engine/CompanionSnapshot.swift
+      - StudyBuddy/Engine/PhoneReaction.swift
+    info:
+      path: Mobile/Monitor/Info.plist
+      properties:
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.deviceactivity.monitor-extension
+          NSExtensionPrincipalClass: $(PRODUCT_MODULE_NAME).UsageMonitor
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: org.studybuddycommunity.StudyBuddy.pocket.monitor
+        CODE_SIGN_ENTITLEMENTS: Mobile/Monitor/Monitor.entitlements
+        SWIFT_VERSION: "5.0"
+        TARGETED_DEVICE_FAMILY: "1,2"
+        MARKETING_VERSION: "2.16.1"
+        CURRENT_PROJECT_VERSION: "39"
+
+
+  PocketUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources: [Mobile/UITests]
+    dependencies:
+      - target: StudyBuddyPocket
+    settings:
+      base:
+        TEST_TARGET_NAME: StudyBuddyPocket
+        GENERATE_INFOPLIST_FILE: YES
+        PRODUCT_BUNDLE_IDENTIFIER: org.studybuddycommunity.StudyBuddy.pocket.uitests
+
+
+  StudyBuddyPocketPersonal:
+    type: application
+    platform: iOS
+    sources: *phoneSources
+    dependencies:
+      - target: PocketWidgetPersonal
+        embed: true
+    settings:
+      base:
+        <<: *phoneSettings
+        INFOPLIST_FILE: Mobile/Phone/Info.plist
+        CODE_SIGN_ENTITLEMENTS: Mobile/Signing/Personal.entitlements
+        STUDYBUDDY_SHARED_KEYCHAIN: org.studybuddycommunity.StudyBuddy.pocket.shared
+        SWIFT_ACTIVE_COMPILATION_CONDITIONS: $(inherited) STUDYBUDDY_PERSONAL
+
+  PocketWidgetPersonal:
+    type: app-extension
+    platform: iOS
+    sources: *widgetSources
+    settings:
+      base:
+        <<: *widgetSettings
+        INFOPLIST_FILE: Mobile/Widget/Info.plist
+        CODE_SIGN_ENTITLEMENTS: Mobile/Signing/Personal.entitlements
+        STUDYBUDDY_SHARED_KEYCHAIN: org.studybuddycommunity.StudyBuddy.pocket.shared
+        SWIFT_ACTIVE_COMPILATION_CONDITIONS: $(inherited) STUDYBUDDY_PERSONAL

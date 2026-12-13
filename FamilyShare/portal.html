@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>分享家庭照片 · StudyBuddy</title>
+<style>
+:root{color-scheme:light;--paper:#fbf8f1;--surface:#fffefa;--ink:#273c33;--muted:#56645a;--line:#d7ddd2;--green:#23593f;--error:#953a29;font-family:-apple-system,BlinkMacSystemFont,"PingFang TC",sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);line-height:1.55;min-height:100vh}
+main{width:min(100%,38rem);margin:0 auto;padding:clamp(24px,7vw,64px) 20px max(36px,env(safe-area-inset-bottom))}
+header{font-size:.96rem;font-weight:650;letter-spacing:.025em;display:flex;align-items:center;gap:.6rem}
+.mark{border:2px solid var(--green);border-radius:6px;width:22px;height:19px;display:inline-block;position:relative;transform:rotate(-7deg)}
+.mark::after{content:"";display:block;width:13px;height:8px;border:2px solid var(--green);border-radius:4px;position:absolute;top:3px;left:3px}
+h1{font-weight:720;letter-spacing:-.04em;line-height:1.26;margin:2.2rem 0 .5rem;font-size:clamp(1.85rem,5.7vw,2.65rem)}
+h2{font-size:1.05rem;margin:0}
+p{margin:.45rem 0;overflow-wrap:anywhere}
+.card{margin-top:1.6rem;border:1px solid var(--line);border-radius:18px;background:var(--surface);padding:clamp(16px,4vw,26px)}
+.meta,.hint,.file-info{font-size:.89rem;color:var(--muted)}
+.meta{margin-top:.5rem}.dest{font-size:1.18rem;margin:0;font-weight:650}
+button,.pick{overflow-wrap:anywhere;font:inherit;font-weight:600;line-height:1.35;border:1px solid var(--green);color:var(--green);border-radius:11px;background:transparent;min-height:44px;padding:9px 14px;cursor:pointer}
+button:focus-visible,.picker:focus-within{outline:3px solid #e79928;outline-offset:3px}
+button:disabled{opacity:.5;cursor:default}
+.primary{background:var(--green);color:white;width:100%;margin-top:.85rem}
+.picker{position:relative;display:inline-block;overflow:hidden;border-radius:11px;margin:.8rem 0 .3rem}.pick{display:block}
+.picker input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+ul{padding:0;margin:.45rem 0;list-style:none}
+li{padding:.8rem 0;border-bottom:1px solid var(--line);display:flex;align-items:flex-start;justify-content:space-between;gap:.65rem}
+.file{min-width:0;flex:1}.file strong{display:block;overflow-wrap:anywhere}.file-info{margin:.1rem 0}
+.row-action{border:0;text-decoration:underline;padding:5px;flex-shrink:0}
+progress{width:100%;accent-color:var(--green)}
+.error{color:var(--error)}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+<header><span class="mark" aria-hidden="true"></span>StudyBuddy</header>
+<h1>分享家庭照片</h1>
+<p>選好照片後，按下傳送，就會存到收件人的 Mac。</p>
+<section class="card" aria-label="邀請資訊">
+<p class="dest" id="destination" role="status">正在核對邀請…</p>
+<p class="meta" id="limits"></p>
+<button id="recheck" type="button" hidden>重新連線</button>
+</section>
+<section class="card" id="sharing" aria-labelledby="selection" hidden>
+<h2 id="selection">選擇要分享的照片</h2>
+<label class="picker"><span class="pick">選擇照片</span><input id="pick" type="file" accept="image/jpeg,image/png,image/heic,image/heif,image/gif,image/tiff,image/webp,.jpg,.jpeg,.png,.heic,.heif,.gif,.tif,.tiff,.webp" multiple></label>
+<p class="hint" id="summary" aria-live="polite">尚未選擇照片。</p>
+<ul id="files" aria-label="照片與傳送狀態"></ul>
+<button class="primary" type="button" id="send" disabled>傳送照片</button>
+<p class="hint" id="feedback" role="status"></p>
+</section>
+<noscript><p>請開啟瀏覽器的 JavaScript 以便選擇與傳送照片。</p></noscript>
+</main>
+<script>
+"use strict";
+(() => {
+  const token = location.hash.slice(1);
+  history.replaceState(null, "", location.pathname);
+  const el = id => document.getElementById(id);
+  const list = el("files"), pick = el("pick"), send = el("send"), recheck = el("recheck");
+  const rows = [];
+  let invite = null;
+  let busy = false;
+
+  function size(bytes) {
+    if (bytes < 1024) return bytes + " B";
+    if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + " KB";
+    return (bytes / (1024 * 1024)).toFixed(1) + " MB";
+  }
+  function failure(status, code) {
+    if (code === "invalid_name") return "檔名無法使用。請重新命名照片再選取。";
+    if (code === "photo_too_large") return "超過單張照片上限。";
+    if (code === "quota_reached") return "已達邀請的張數或容量上限，請聯絡收件人。";
+    switch (status) {
+      case 401: case 403: case 404: case 410: return "邀請已失效。請收件人提供新連結。";
+      case 409: return "照片資料有衝突。請移除後重新選取。";
+      case 408: return "連線逾時。請檢查網路後重試。";
+      case 413: return "超過單張上限或邀請剩餘容量。";
+      case 415: case 422: return "無法讀取這張照片。請另選照片，或轉成 JPEG 再試。";
+      case 429: return "短時間內傳送次數較多，請稍候重試。";
+      case 507: return "收件空間已滿，請聯絡收件人。";
+      default: return "未能確認送達。請確認網路及收件人的 Mac 已連線，再重試。";
+    }
+  }
+  function updateLimits() {
+    const stamp = new Date(invite.expiresAt * 1000).toLocaleString("zh-TW", {dateStyle:"short",timeStyle:"short"});
+    const count = Number.isSafeInteger(invite.remainingPhotos) ? " / " + invite.remainingPhotos + " 張" : "";
+    el("limits").textContent = "有效至 " + stamp + " · 尚可傳 " + size(invite.remainingBytes) + count +
+      " · 每張上限 " + size(invite.maxPhotoBytes);
+  }
+  async function loadInvite() {
+    recheck.hidden = true;
+    el("destination").textContent = "正在核對邀請…";
+    let status = 0;
+    try {
+      const result = await fetch("/v1/invitation", {headers:{Authorization:"Bearer " + token}, cache:"no-store", credentials:"omit", redirect:"error"});
+      status = result.status;
+      if (!result.ok) throw Error();
+      const data = await result.json();
+      if (typeof data.recipient !== "string" || !data.recipient.trim() || !Number.isFinite(data.expiresAt) ||
+          !Number.isSafeInteger(data.remainingBytes) || data.remainingBytes < 0 || !Number.isSafeInteger(data.maxPhotoBytes) ||
+          data.maxPhotoBytes <= 0) throw Error();
+      if (data.expiresAt <= Date.now() / 1000) { status = 410; throw Error(); }
+      invite = data;
+      el("destination").textContent = "收件人：" + invite.recipient;
+      updateLimits();
+      el("sharing").hidden = false;
+    } catch {
+      el("destination").textContent = failure(status);
+      recheck.hidden = [401,403,404,410].includes(status);
+    }
+  }
+  function updateActions() {
+    const waiting = rows.filter(row => row.state === "ready");
+    pick.disabled = busy;
+    send.disabled = busy || !waiting.length;
+    send.textContent = busy ? "傳送中…" : waiting.length ? "將 " + waiting.length + " 張照片傳給 " + invite.recipient : "傳送照片";
+    const done = rows.filter(row => row.state === "done").length;
+    el("summary").textContent = rows.length ? "已選 " + rows.length + " 張 · 已送達 " + done + " 張" : "尚未選擇照片。";
+    list.querySelectorAll("button").forEach(button => { button.disabled = busy; });
+  }
+  function button(label, action) {
+    const control = document.createElement("button");
+    control.type = "button"; control.textContent = label; control.className = "row-action";
+    control.addEventListener("click", action);
+    return control;
+  }
+  function render() {
+    list.replaceChildren();
+    for (const row of rows) {
+      const item = document.createElement("li");
+      const details = document.createElement("div"); details.className = "file";
+      const name = document.createElement("strong"); name.textContent = row.file.name;
+      const info = document.createElement("p"); info.className = "file-info"; info.textContent = size(row.file.size) + " · " + row.message;
+      if (row.state === "error" || row.state === "invalid") info.classList.add("error");
+      details.append(name, info);
+      if (row.state === "sending") {
+        row.progress = document.createElement("progress"); row.progress.max = 100; row.progress.value = row.percent;
+        row.progress.setAttribute("aria-label", row.file.name + " 傳送進度"); details.append(row.progress);
+      }
+      item.append(details);
+      if (row.state === "error") item.append(button("重試", () => upload([row])));
+      if (["ready","invalid","error"].includes(row.state)) {
+        item.append(button("移除", () => { rows.splice(rows.indexOf(row), 1); render(); }));
+      }
+      list.append(item);
+    }
+    updateActions();
+  }
+  function transfer(row) {
+    return new Promise((resolve, reject) => {
+      const request = new XMLHttpRequest();
+      request.open("POST", "/v1/photos");
+      request.timeout = 180000;
+      request.setRequestHeader("Authorization", "Bearer " + token);
+      request.setRequestHeader("X-Photo-ID", row.id);
+      request.setRequestHeader("X-Photo-Name", encodeURIComponent(row.file.name));
+      request.setRequestHeader("Content-Type", row.file.type || "application/octet-stream");
+      request.upload.onprogress = event => {
+        if (!event.lengthComputable) return;
+        row.percent = Math.min(100, Math.round(100 * event.loaded / event.total));
+        if (row.progress) row.progress.value = row.percent;
+      };
+      request.onload = () => {
+        let errorCode;
+        try {
+          const receipt = JSON.parse(request.responseText);
+          errorCode = receipt.error;
+          if (request.status >= 200 && request.status < 300 && String(receipt.id).toLowerCase() === row.id) {
+            resolve(receipt); return;
+          }
+        } catch {}
+        reject(failure(request.status, errorCode));
+      };
+      request.onerror = request.ontimeout = request.onabort = () => reject(failure(0));
+      request.send(row.file);
+    });
+  }
+  async function upload(batch) {
+    if (busy || !invite || !batch.length) return;
+    busy = true;
+    el("feedback").textContent = "傳送期間請保持此頁面開啟。";
+    for (const row of batch) {
+      row.state = "sending"; row.message = "傳送中"; row.percent = 0; render();
+      try {
+        await transfer(row);
+        row.state = "done"; row.message = "已送達";
+        invite.remainingBytes = Math.max(0, invite.remainingBytes - row.file.size);
+        if (Number.isSafeInteger(invite.remainingPhotos)) invite.remainingPhotos = Math.max(0, invite.remainingPhotos - 1);
+        updateLimits();
+      } catch (message) {
+        row.state = "error";
+        row.message = typeof message === "string" ? message : failure(0);
+      }
+    }
+    busy = false; render();
+    el("feedback").textContent = batch.every(row => row.state === "done") ? "收件人的 Mac 已收到照片。" : "請查看每張照片旁的傳送結果。";
+  }
+  pick.addEventListener("change", () => {
+    if (!invite || busy) return;
+    for (const file of pick.files) {
+      let problem = "";
+      if (!file.size) problem = "這個檔案是空的。";
+      else if (file.size > invite.maxPhotoBytes) problem = "超過單張照片上限。";
+      rows.push({id:crypto.randomUUID(), file, state:problem ? "invalid" : "ready", message:problem || "待傳送"});
+    }
+    pick.value = ""; el("feedback").textContent = ""; render();
+  });
+  send.addEventListener("click", () => upload(rows.filter(row => row.state === "ready")));
+  recheck.addEventListener("click", loadInvite);
+  if (/^[A-Za-z0-9_-]{32,128}$/.test(token)) loadInvite();
+  else el("destination").textContent = "請從收件人傳給你的完整邀請連結開啟。";
+})();
+</script>
+</body>
+</html>
