@@ -1,6 +1,42 @@
 # 安裝 StudyBuddy
 
-## Mac · macOS 14 以上
+## Homebrew · 用自己的 Mac 編譯
+
+適合已安裝 [Homebrew](https://brew.sh/) 和完整 Xcode 的使用者。需要 macOS 14 以上，建議安裝與 macOS 相容的最新版 Xcode 和 Command Line Tools。先開啟 Xcode 完成首次設定。只裝 Command Line Tools 不足以建置這個專案。
+
+1. 若另一份 StudyBuddy 正在執行，請從腳印選單結束它。不同版本可能共用資料，建議先備份 `~/Library/Application Support/StudyBuddy`。
+2. 先查看 [StudyBuddy 的 Homebrew 配方](Formula/studybuddy.rb)。這是專案自行維護的第三方來源。確認信任後，打開「終端機」依序執行下列指令。第二行只授權這一個配方。舊版 Homebrew 若不認得 `trust`，請先執行 `brew update`。
+
+```sh
+brew tap njzneverdie/studybuddy https://github.com/njzneverdie/StudyBuddy-Community.git
+brew trust --formula njzneverdie/studybuddy/studybuddy
+brew install njzneverdie/studybuddy/studybuddy
+studybuddy
+```
+
+3. Homebrew 會下載指定版本的原始碼、核對 SHA-256，再由本機 Xcode 編譯及簽署。第一次請等待建置完成。看到選單列腳印和桌面吉娃娃，就代表已開啟。之後只需輸入 `studybuddy`。
+4. 偏好雙擊啟動的話，執行下列指令在 Finder 顯示 App，再把它拖入 Dock。App 位於 Homebrew 目錄，不會覆蓋「應用程式」內既有的版本。
+
+```sh
+open -R "$(brew --prefix studybuddy)/StudyBuddy.app"
+```
+
+### 更新與移除
+
+先從腳印選單離開。更新時執行 `brew update`，再執行 `brew upgrade njzneverdie/studybuddy/studybuddy`。若要移除 Homebrew 版，依序執行以下指令。這會保留個人資料。
+
+```sh
+brew uninstall njzneverdie/studybuddy/studybuddy
+brew untap njzneverdie/studybuddy
+```
+
+### 遇到問題
+
+- **Command Line Tools are too outdated** — 到「系統設定 → 一般 → 軟體更新」更新 Command Line Tools，之後再執行安裝指令。此項為開發工具更新，與 App 放行無關。
+- **找不到 Xcode** — 在 Xcode → Settings → Locations → Command Line Tools 選擇完整 Xcode，確認 `xcodebuild -version` 可顯示版本。
+- **出現安全警告** — 請停止並核對開啟路徑，確認沒有開到先前下載的 ZIP 版本。不要關閉 Gatekeeper。輔助使用、提醒事項及藍牙等功能仍可能各自要求授權。
+
+## ZIP · 不需要 Xcode
 
 1. 到 [Releases](https://github.com/njzneverdie/StudyBuddy-Community/releases/latest) 的 **Assets** 下載同版本的 macOS universal ZIP 與同名的 .sha256。Apple Silicon 和 Intel 共用同一包。Source code 是原始碼。
 2. 在「終端機」執行下列指令。若 Safari 已自動解壓縮，請先保留原始 ZIP 再驗證。若結果不是 OK，請停止安裝。

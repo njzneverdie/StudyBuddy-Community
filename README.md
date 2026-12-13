@@ -6,11 +6,24 @@ A little Chihuahua that studies beside you on macOS. Turn a plan into timed task
 
 macOS 14 or later · Apple Silicon and Intel · Ad hoc signed, not notarized. Verify the download before opening. The iPhone companion requires Xcode. Hosting a classroom requires your own directory service.
 
+## Install with Homebrew / 從原始碼安裝
+
+Requires full Xcode and current Command Line Tools. Review the [formula](Formula/studybuddy.rb) before trusting it. Quit any existing copy of StudyBuddy first.
+
+```sh
+brew tap njzneverdie/studybuddy https://github.com/njzneverdie/StudyBuddy-Community.git
+brew trust --formula njzneverdie/studybuddy/studybuddy
+brew install njzneverdie/studybuddy/studybuddy
+studybuddy
+```
+
+Run `studybuddy` to reopen the app. [安裝、更新與移除 / Setup and troubleshooting](INSTALL.md)
+
 ![The desktop Chihuahua cooking, gardening and painting](吉娃娃的桌邊興趣.gif)
 
 ## Start a session / 第一次陪讀
 
-1. Unzip and drag StudyBuddy into Applications. Open it and look for the paw in the menu bar.
+1. If you chose the ZIP, unzip and drag StudyBuddy into Applications. Open it and look for the paw in the menu bar.
 2. Click the dog, add a task and choose a start time and duration. Try a 20-minute session. The app estimates focus from computer activity. It cannot measure attention directly.
 3. End the session to see your painting. Mark the task done when you finish it.
 
